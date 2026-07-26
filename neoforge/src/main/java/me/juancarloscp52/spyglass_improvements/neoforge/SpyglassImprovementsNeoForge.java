@@ -37,7 +37,7 @@ public class SpyglassImprovementsNeoForge {
             .getContents()
             .getContentRoots()
             .stream()
-            .map(root -> root.resolve("equipment_slot_pack"))
+            .map(root -> root.resolve("resourcepacks/equipment_slot_pack"))
             .filter(Files::exists)
             .findFirst()
             .orElseThrow(() -> new RuntimeException("equipment_slot_pack not found in spyglass_improvements mod file"));
