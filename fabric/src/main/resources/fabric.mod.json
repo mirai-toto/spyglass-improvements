@@ -16,6 +16,9 @@
   "icon": "assets/spyglass_improvements/icon.png",
   "environment": "*",
   "entrypoints": {
+    "main": [
+      "me.juancarloscp52.spyglass_improvements.fabric.SpyglassImprovementsFabric"
+    ],
     "client": [
       "me.juancarloscp52.spyglass_improvements.fabric.client.SpyglassImprovementsFabricClient"
     ],

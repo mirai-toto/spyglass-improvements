@@ -15,6 +15,7 @@
   "options.spyglass-improvements.spyglassOverlay.2": "Circle",
   "options.spyglass-improvements.spyglassOverlay.3": "None",
   "options.spyglass-improvements.title": "Spyglass Improvements Settings",
-  "options.spyglass-improvements.reset": "Reset Configuration"
-
+  "options.spyglass-improvements.reset": "Reset Configuration",
+  "options.spyglass-improvements.addEquipmentSlot": "Belt Slot Support: %s",
+  "options.spyglass-improvements.addEquipmentSlot.tooltip": "Adds a belt equipment slot for the spyglass (via Trinkets/Curios/Accessories). Requires a restart or /reload to take effect."
 }

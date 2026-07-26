@@ -38,6 +38,7 @@ public class SpyglassConfigurationScreen extends Screen {
         rowHelper.addChild(getSmoothCameraButton());
         rowHelper.addChild(getForceSpyglassButton());
         rowHelper.addChild(getHideSettingsButton());
+        rowHelper.addChild(getAddEquipmentSlotButton());
 
         this.layout.addToContents(gridLayout);
 
@@ -91,6 +92,13 @@ public class SpyglassConfigurationScreen extends Screen {
             settings.userForceSpyglass=!settings.userForceSpyglass;
             button.setMessage(Component.translatable("options.spyglass-improvements.forceSpyglass", settings.userForceSpyglass ? CommonComponents.GUI_YES:CommonComponents.GUI_NO));
         }).tooltip(Tooltip.create(Component.translatable("options.spyglass-improvements.forceSpyglass.tooltip"))).build();
+    }
+
+    private Button getAddEquipmentSlotButton(){
+        return Button.builder(Component.translatable("options.spyglass-improvements.addEquipmentSlot", settings.addEquipmentSlot ? CommonComponents.GUI_YES:CommonComponents.GUI_NO), button -> {
+            settings.addEquipmentSlot=!settings.addEquipmentSlot;
+            button.setMessage(Component.translatable("options.spyglass-improvements.addEquipmentSlot", settings.addEquipmentSlot ? CommonComponents.GUI_YES:CommonComponents.GUI_NO));
+        }).tooltip(Tooltip.create(Component.translatable("options.spyglass-improvements.addEquipmentSlot.tooltip"))).build();
     }
 
     private Button getResetButton(){

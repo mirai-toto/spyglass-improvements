@@ -8,4 +8,5 @@ public class Settings {
     public boolean showCrossHair = false;
     public boolean smoothCamera = false;
     public boolean userForceSpyglass = false;
+    public boolean addEquipmentSlot = true;
 }
