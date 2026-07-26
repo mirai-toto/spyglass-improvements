@@ -4,6 +4,7 @@ import me.juancarloscp52.spyglass_improvements.EquipmentSlotPackSettings;
 import me.juancarloscp52.spyglass_improvements.client.SpyglassImprovementsClient;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.PackLocationInfo;
+import net.minecraft.server.packs.PackResources;
 import net.minecraft.server.packs.PackSelectionConfig;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.PathPackResources;
@@ -14,6 +15,7 @@ import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
 
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Optional;
 
@@ -26,25 +28,43 @@ public class SpyglassImprovementsNeoForge {
         }
     }
 
-    // NOTE: Pack construction APIs (PackLocationInfo, PackSelectionConfig, PathPackResources)
-    // changed across NeoForge releases — verify these constructor calls compile against your pinned version.
     private void addPackFinders(AddPackFindersEvent event) {
         if (event.getPackType() != PackType.SERVER_DATA) return;
 
         Path packPath = ModList.get()
             .getModFileById(SpyglassImprovementsClient.MOD_ID)
             .getFile()
-            .findResource("equipment_slot_pack");
+            .getContents()
+            .getContentRoots()
+            .stream()
+            .map(root -> root.resolve("equipment_slot_pack"))
+            .filter(Files::exists)
+            .findFirst()
+            .orElseThrow(() -> new RuntimeException("equipment_slot_pack not found in spyglass_improvements mod file"));
+
+        PackLocationInfo locationInfo = new PackLocationInfo(
+            SpyglassImprovementsClient.MOD_ID + ":equipment_slot",
+            Component.literal("Spyglass Improvements: Equipment Slot"),
+            PackSource.BUILT_IN,
+            Optional.empty()
+        );
+
+        Pack.ResourcesSupplier supplier = new Pack.ResourcesSupplier() {
+            @Override
+            public PackResources openPrimary(PackLocationInfo info) {
+                return new PathPackResources(info, packPath);
+            }
+
+            @Override
+            public PackResources openFull(PackLocationInfo info, Pack.Metadata metadata) {
+                return new PathPackResources(info, packPath);
+            }
+        };
 
         event.addRepositorySource(consumer -> {
             Pack pack = Pack.readMetaAndCreate(
-                new PackLocationInfo(
-                    SpyglassImprovementsClient.MOD_ID + ":equipment_slot",
-                    Component.literal("Spyglass Improvements: Equipment Slot"),
-                    PackSource.BUILT_IN,
-                    Optional.empty()
-                ),
-                id -> new PathPackResources(id, packPath),
+                locationInfo,
+                supplier,
                 PackType.SERVER_DATA,
                 new PackSelectionConfig(true, Pack.Position.TOP, false)
             );
